@@ -25,7 +25,8 @@ struct AskPhoneClawIntent: AppIntent {
 
     @Parameter(
         title: "问题",
-        description: "要向本地模型提的问题"
+        description: "要向本地模型提的问题",
+        requestValueDialog: IntentDialog("你想问什么？")
     )
     var prompt: String
 
@@ -68,13 +69,27 @@ struct AskPhoneClawIntent: AppIntent {
 /// trigger it by voice. App-to-app programmatic calls don't need this provider,
 /// but it's the discoverability surface for Siri & Spotlight.
 struct PhoneClawShortcuts: AppShortcutsProvider {
+    /// Phrases Siri will listen for. Each `\(\.$prompt)` variant lets the user
+    /// speak the whole question in one breath ("问 PhoneClaw 今天北京天气怎么样")
+    /// — Siri captures everything after the app name as the parameter. The
+    /// no-parameter variants ("问 PhoneClaw") fall through to Siri's follow-up
+    /// prompt defined by `requestValueDialog`.
+    ///
+    /// Note: AppShortcuts phrases MUST include `\(.applicationName)` — Apple
+    /// rejects any phrase without it, so "Hey Siri, 随便问" won't work; the
+    /// trigger has to name the app.
     static var appShortcuts: [AppShortcut] {
         AppShortcut(
             intent: AskPhoneClawIntent(),
             phrases: [
+                "问 \(.applicationName) \(\.$prompt)",
+                "问问 \(.applicationName) \(\.$prompt)",
+                "让 \(.applicationName) 回答 \(\.$prompt)",
+                "用 \(.applicationName) 回答 \(\.$prompt)",
                 "问 \(.applicationName)",
                 "问问 \(.applicationName)",
                 "让 \(.applicationName) 回答",
+                "Ask \(.applicationName) \(\.$prompt)",
                 "Ask \(.applicationName)"
             ],
             shortTitle: "询问 PhoneClaw",
