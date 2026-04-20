@@ -112,6 +112,8 @@
 		AA1000000000000000000202 /* MLXLocalLLMService+KVReuse.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000000000000000000202 /* MLXLocalLLMService+KVReuse.swift */; };
 		AA1000000000000000000301 /* SharedLLMHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000000000000000000301 /* SharedLLMHost.swift */; };
 		AA1000000000000000000401 /* AskPhoneClawIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000000000000000000401 /* AskPhoneClawIntent.swift */; };
+		AA1000000000000000000402 /* PhoneClawURLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000000000000000000402 /* PhoneClawURLHandler.swift */; };
+		AA1000000000000000000501 /* AppGroupBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA2000000000000000000501 /* AppGroupBridge.swift */; };
 		AB877F6AD9467C63509E499F /* ResponseUI.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4628E2A5FD49247E1D6BE283 /* ResponseUI.swift */; };
 		B0FB758750EA8CEBC4DBF08A /* (null) in Sources */ = {isa = PBXBuildFile; };
 		B1A2C3D4E5F607182930B100 /* Library in Resources */ = {isa = PBXBuildFile; fileRef = B1A2C3D4E5F607182930B101 /* Library */; };
@@ -226,6 +228,8 @@
 		AA2000000000000000000202 /* MLXLocalLLMService+KVReuse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "MLXLocalLLMService+KVReuse.swift"; sourceTree = "<group>"; };
 		AA2000000000000000000301 /* SharedLLMHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedLLMHost.swift; sourceTree = "<group>"; };
 		AA2000000000000000000401 /* AskPhoneClawIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AskPhoneClawIntent.swift; sourceTree = "<group>"; };
+		AA2000000000000000000402 /* PhoneClawURLHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneClawURLHandler.swift; sourceTree = "<group>"; };
+		AA2000000000000000000501 /* AppGroupBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppGroupBridge.swift; path = Shared/AppGroupBridge.swift; sourceTree = SOURCE_ROOT; };
 		B1A2C3D4E5F607182930B101 /* Library */ = {isa = PBXFileReference; lastKnownFileType = folder; path = Library; sourceTree = "<group>"; };
 		BA48303BA25916A3A431EDE6 /* OrbBackgroundView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OrbBackgroundView.swift; path = Live/UI/LiveOrb/OrbBackgroundView.swift; sourceTree = SOURCE_ROOT; };
 		C1A2B3D4E5F607182930A1B3 /* SkillLoader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SkillLoader.swift; sourceTree = "<group>"; };
@@ -392,6 +396,16 @@
 			path = Gemma4;
 			sourceTree = "<group>";
 		};
+		AA3000000000000000000401 /* Intents */ = {
+			isa = PBXGroup;
+			children = (
+				AA2000000000000000000401 /* AskPhoneClawIntent.swift */,
+				AA2000000000000000000402 /* PhoneClawURLHandler.swift */,
+				AA2000000000000000000501 /* AppGroupBridge.swift */,
+			);
+			path = Intents;
+			sourceTree = "<group>";
+		};
 		AC5E0AA2711EA01E891DE3A7 /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -409,14 +423,6 @@
 				2E7C06DA449D1395217A42D5 /* PromptBuilder.swift */,
 			);
 			path = LLM;
-			sourceTree = "<group>";
-		};
-		AA3000000000000000000401 /* Intents */ = {
-			isa = PBXGroup;
-			children = (
-				AA2000000000000000000401 /* AskPhoneClawIntent.swift */,
-			);
-			path = Intents;
 			sourceTree = "<group>";
 		};
 		D21E6B56B839A63857912FE0 /* PhoneClaw */ = {
@@ -750,6 +756,8 @@
 				AA1000000000000000000202 /* MLXLocalLLMService+KVReuse.swift in Sources */,
 				AA1000000000000000000301 /* SharedLLMHost.swift in Sources */,
 				AA1000000000000000000401 /* AskPhoneClawIntent.swift in Sources */,
+				AA1000000000000000000402 /* PhoneClawURLHandler.swift in Sources */,
+				AA1000000000000000000501 /* AppGroupBridge.swift in Sources */,
 				45B7FEC6C4D055F44A87BFA9 /* PhoneClawApp.swift in Sources */,
 				5084E1CD2E831BC05F5E4374 /* PromptBuilder.swift in Sources */,
 				C1A2B3D4E5F607182930A1B2 /* SkillLoader.swift in Sources */,
@@ -903,7 +911,7 @@
 				CODE_SIGN_ENTITLEMENTS = PhoneClaw.entitlements;
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 4257SFGRFK;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Frameworks/onnxruntime.xcframework/Headers",
@@ -916,7 +924,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.phoneclaw;
+				PRODUCT_BUNDLE_IDENTIFIER = app.glassbook.phoneclaw;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/PhoneClaw-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";
@@ -931,7 +939,7 @@
 				CODE_SIGN_ENTITLEMENTS = PhoneClaw.entitlements;
 				CODE_SIGN_INJECT_BASE_ENTITLEMENTS = YES;
 				CURRENT_PROJECT_VERSION = 1;
-				DEVELOPMENT_TEAM = "";
+				DEVELOPMENT_TEAM = 4257SFGRFK;
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(SRCROOT)/Frameworks/onnxruntime.xcframework/Headers",
@@ -944,7 +952,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 1.0.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.phoneclaw;
+				PRODUCT_BUNDLE_IDENTIFIER = app.glassbook.phoneclaw;
 				SDKROOT = iphoneos;
 				SWIFT_OBJC_BRIDGING_HEADER = "$(SRCROOT)/PhoneClaw-Bridging-Header.h";
 				TARGETED_DEVICE_FAMILY = "1,2";

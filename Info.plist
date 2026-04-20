@@ -48,5 +48,20 @@
 	<string>PhoneClaw 需要摄像头以便在 Live 模式中观察周围环境</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>PhoneClaw 需要读取健康数据（例如步数、睡眠）以便在本地为你生成摘要和建议, 数据不会离开本机。</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.glassbook.phoneclaw.ask</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>phoneclaw</string>
+			</array>
+		</dict>
+	</array>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>glassbook</string>
+	</array>
 </dict>
 </plist>
