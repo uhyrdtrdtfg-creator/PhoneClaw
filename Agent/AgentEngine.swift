@@ -77,7 +77,7 @@ class AgentEngine {
 
     static let currentSessionDefaultsKey = "PhoneClaw.currentSessionID"
 
-    let llm = MLXLocalLLMService()
+    let llm = SharedLLMHost.shared.service
     var messages: [ChatMessage] = [] {
         didSet {
             scheduleSessionSave()
